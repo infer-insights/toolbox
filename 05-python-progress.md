@@ -18,7 +18,7 @@ Learning progress, best practices and code examples:
 
 ---
 
-## Stratascratch Study Log - DataFrame processing with Python (pandas)  
+## DataFrame processing with Python (pandas) - Stratascratch Study Completions Log 
 * [3.016 — pd.merge() & Joins](#3016--pdmerge--joins)
 * [3.015 — pd.concat() vs pd.merge()](#3015--pdconcat-vs-pdmerge)
 * [3.014 — pd.concat()](#3014--pdconcat)
@@ -35,10 +35,9 @@ Learning progress, best practices and code examples:
 
 ---
 
-## Python Fundamentals Bootcamp Study Log
-* [2.035 — Base Subject (Placeholder)](#2035--base-subject-placeholder)
-* [2.034 — Base Subject (Placeholder)](#2034--base-subject-placeholder)
-* [2.033 — Basic File I/O](#2033--basic-file-io)
+## Python Fundamentals Bootcamp Study Completions Log
+* [2.034 — Next lesson (Placeholder)](#2034--)
+* [2.033 — File I/O](#2033--file-io)
 * [2.032 — Booleans](#2032--booleans)
 * [2.031 — Sets](#2031--sets)
 * [2.030 — Tuples](#2030--tuples)

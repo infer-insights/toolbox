@@ -15,10 +15,10 @@ SQL Toolbox - Examples of applied solutions
    ============================================================================
    SQL STUDY LOG & QUERY PROGRESS RECORD 
    ============================================================================
-   STRATASCRATCH INDEX (NEWEST LESSONS FIRST)
+   STRATASCRATCH INDEX (recent practice first)
    ----------------------------------------------------------------------------
    Course Lessons:
-   - 2.025 : Multiple CTEs (Chained CTE Pipeline)
+   - 2.025 : Multiple CTEs (Chained CTE Pipeline), period over period change
    - 2.024 : Common Table Expressions (Single CTE)
    - 2.019 : Multiple Joins & Hierarchy Aggregation
    - 2.018 : Self-Join (Comparing Rows Within Same Table)
@@ -102,6 +102,23 @@ SELECT
     grand_tot / empl_count AS avg_sal
 FROM avg_tot;
 
+-- CTE reuse: pattern to calculate the period over period change, CTE referenced twice
+WITH monthly_revenue AS (
+  SELECT
+    DATE_TRUNC('month', order_date) AS month,
+    SUM(total_order_cost) AS revenue
+  FROM orders
+  GROUP BY DATE_TRUNC('month', order_date)
+)
+SELECT
+  curr.month,
+  curr.revenue AS current_month,
+  prev.revenue AS previous_month,
+  curr.revenue - prev.revenue AS change
+FROM monthly_revenue curr
+LEFT JOIN monthly_revenue prev
+  ON curr.month = prev.month + INTERVAL '1 month'
+ORDER BY curr.month;
 
 -- ============================================================================
 -- 2.024 — Common Table Expressions (Single CTE)

@@ -1,19 +1,19 @@
 /*
 ==================================================
-PROJECT: SNOWFLAKE HANDS ON PRACTISE
+PROJECT: SNOWFLAKE and DATABRICKS LEARN AND HANDS ON PRACTISE
 
 
 ### Environment Practise Best Practise code examples and training progress:
 1. Environment tweaks and resources
-2. Training: Badge One - Data Warehousing Workshop, progress: (100% ompleted)
+2. SNOWFLAKE: Badge One - Data Warehousing Workshop, progress: (100% ompleted)
     - #direct link to the training:
     - https://learn.snowflake.com/en/courses/OD-ESS-DWW/ 
     - #completion certificate: 
     - https://achieve.snowflake.com/d0146fd6-5654-4a80-b788-73e5968cb30e#acc.2b4mRroM
-3. Training: Badge Two: Collaboration, Marketplace & Cost Estimation, progress: (48% completed)
+3. SNOWFLAKE: Badge Two: Collaboration, Marketplace & Cost Estimation, progress: (48% completed)
     - #direct link to the training:
     - https://learn.snowflake.com/en/courses/OD-ESS-CMCW/
-4. 
+4. DATABRICKS:
 ==================================================
 
 
