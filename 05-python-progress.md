@@ -9,7 +9,7 @@ Learning progress, best practices and code examples:
 2. Training: The Complete Python Bootcamp From Zero to Hero in Python, progress: (29 of 170 completed)
   - #official repositories provided by the course instructor
   - https://github.com/Pierian-Data/Complete-Python-3-Bootcamp.git
-3. Training: Hands-on challenge with "stratascratch.com" pandas Python path, progress: (53% completed).
+3. Training: Hands-on challenge with "stratascratch.com" pandas Python path, progress: (55% completed).
   - #direct link to the training:
   - https://www.stratascratch.com/learn/comprehensive-python
 
@@ -19,6 +19,7 @@ Learning progress, best practices and code examples:
 ---
 
 ## DataFrame processing with Python (pandas) - Stratascratch Study Completions Log 
+* [3.017 — Merging Multiple DataFrames](#3017--merging-multiple-dataframes)
 * [3.016 — pd.merge() & Joins](#3016--pdmerge--joins)
 * [3.015 — pd.concat() vs pd.merge()](#3015--pdconcat-vs-pdmerge)
 * [3.014 — pd.concat()](#3014--pdconcat)
@@ -36,7 +37,7 @@ Learning progress, best practices and code examples:
 ---
 
 ## Python Fundamentals Bootcamp Study Completions Log
-* [2.034 — Next lesson (Placeholder)](#2034--)
+* [2.034 — Next lesson (Placeholder)](#2034--progress-template-placeholder)
 * [2.033 — File I/O](#2033--file-io)
 * [2.032 — Booleans](#2032--booleans)
 * [2.031 — Sets](#2031--sets)
@@ -61,6 +62,66 @@ Learning progress, best practices and code examples:
   - https://www.reddit.com/r/dailyprogrammer #A SubReddit Devoted to Daily Practice Problems:
   - http://www.pythonchallenge.com/ #tricky with very few hints
 
+
+---
+
+## 3.017 — Merging Multiple DataFrames
+**Core Concept:** Plan multi-table joins before coding by mapping needed columns, shared keys, and the merge path 
+(`A → B → C`).
+
+**Notes & Gotchas:**
+* **Map the path first (`A → B → C`):** Before writing merges, define needed columns (`empl_id`, `salary`, `manager_empl_id`), shared keys, and join order (`dim_employee + map_employee_hierarchy → salarygroups → dim_employee`).
+* **Don't merge onto `mg_w_groups` (Row Multiplication & Wrong Team):** Merging `manager_empl_id` onto `empl_id` in `mg_w_groups` duplicates manager rows per report and pulls their *peer* average (and `NaN` for CEOs). Always merge `salarygroups` directly to `dim_employee` (`left_on="empl_id", right_on="manager_empl_id"`).
+* **Deduplicate keys before merging:** Use double brackets (`mh[["manager_empl_id"]].dropna().drop_duplicates()`) when isolating lookup keys to prevent many-to-many row multiplication.
+* **Use `how="inner"` instead of `how="left"`:** Inner joins automatically drop employees without managers and non-managers without extra cleanup.
+
+```python
+# case to solve: select managers that earn more than x2 of their employee evarage
+
+e = dim_employee # employees with salary
+mh = map_employee_hierarchy # employee-manager relation
+managers = mh[["manager_empl_id"]].dropna().drop_duplicates()
+
+# 1 added manager ids to group by
+mg = pd.merge(e, mh,
+    left_on="empl_id",
+    right_on="empl_id",
+    how="inner"
+)
+# 2 calculated mean salary for employees of each manger
+salarygroups = (mg.groupby("manager_empl_id")["salary"]
+.agg(["mean"])
+.reset_index()
+.rename(columns={"mean": "mean_salary"})
+)
+
+# 4 add each manager its own salary
+managers_w_sal = pd.merge(managers, e,
+    left_on="manager_empl_id",
+    right_on="empl_id",
+    how="inner"
+)
+
+# 5. attach the mean salary of the employees reporting to mangers
+selection = pd.merge(
+    managers_w_sal, salarygroups,
+    on="manager_empl_id",
+    how="inner"
+)
+
+# x2 salary conditin apply and column selecion
+filter1 = selection["salary"] < (selection["mean_salary"] * 2)
+
+
+result = (
+    selection.loc[filter1, ["empl_id", "salary", "mean_salary"]]
+    .rename(columns={
+        "empl_id": "manager_id",
+        "salary": "salary_manager",
+        "mean_salary": "salary_mean"
+    })
+)
+```
 
 ---
 

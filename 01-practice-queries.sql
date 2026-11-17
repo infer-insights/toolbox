@@ -17,7 +17,7 @@ SQL Toolbox - Examples of applied solutions
    ============================================================================
    STRATASCRATCH INDEX (recent practice first)
    ----------------------------------------------------------------------------
-   Course Lessons:
+   Completed Lessons:
    - 2.025 : Multiple CTEs (Chained CTE Pipeline), period over period change
    - 2.024 : Common Table Expressions (Single CTE)
    - 2.019 : Multiple Joins & Hierarchy Aggregation
@@ -35,7 +35,7 @@ SQL Toolbox - Examples of applied solutions
    - 2.005 : LIKE Wildcards, IN / NOT IN & Date Ranges (BETWEEN)
    - 2.004 : Logical Operator Precedence (AND vs OR)
 
-   Other Hands-On Examples:
+   Other Hands-On Query Examples:
    - 1.002 : Top 10 Vending Locations by Turnover (Chained CTEs + DENSE_RANK)
    - 1.001 : Active Retail Unit Utilization by City (Single CTE + INNER JOIN)
 
