@@ -18,6 +18,7 @@ SQL Toolbox - Examples of applied solutions
    STRATASCRATCH INDEX (recent practice first)
    ----------------------------------------------------------------------------
    Completed Lessons:
+   - 2.026 : Comon CTE patterns (ratios, categories by type)
    - 2.025 : Multiple CTEs (Chained CTE Pipeline), period over period change
    - 2.024 : Common Table Expressions (Single CTE)
    - 2.019 : Multiple Joins & Hierarchy Aggregation
@@ -41,6 +42,67 @@ SQL Toolbox - Examples of applied solutions
 
 ============================================================================ */
 
+
+-- ============================================================================
+-- 2.026 — Common CTE patterns (ratios, categories by type)
+-- ============================================================================
+-- Core Concept: Calculating ratios and percentages,
+-- Gotchas:
+--   * Rates and percentages always need NULLIF(denominator, 0). 
+--   * SELECT numerator / NULLIF(denominator, 0) AS ratio;.
+
+-- Exercise: Inspections by Risk Category 
+WITH highest_status AS (
+    SELECT
+        inspection_id,
+        inspection_type,
+          SUBSTRING(
+            MAX(
+              CASE risk_category
+                WHEN 'High Risk'        THEN '4:High Risk'
+                WHEN 'Moderate Risk'    THEN '3:Moderate Risk'
+                WHEN 'Low Risk'         THEN '2:Low Risk'
+                ELSE '1:No Risk'
+              END
+            ), 3, 100
+        ) AS risk_category_max
+    FROM sf_restaurant_health_violations
+    GROUP BY inspection_id, 
+             inspection_type
+)
+SELECT
+        inspection_type,
+        COUNT(CASE WHEN risk_category_max = 'High Risk'         THEN 1 END) AS high_risk_count,
+        COUNT(CASE WHEN risk_category_max = 'Moderate Risk'     THEN 1 END) AS moderate_risk_count,
+        COUNT(CASE WHEN risk_category_max = 'Low Risk'          THEN 1 END) AS low_risk_count,
+        COUNT(CASE WHEN risk_category_max = 'No Risk'           THEN 1 END) AS no_risk_count,
+        COUNT(*) AS total_inspections
+FROM highest_status
+GROUP BY inspection_type
+ORDER BY total_inspections DESC;
+
+-- Exercise: percentage of the company each department represents by headcount. 
+-- Use NULLIF for safety and 100.0 for decimal division 
+
+WITH dept_counts AS (
+  SELECT
+    department,
+    COUNT(*) AS dept_size
+  FROM employee
+  GROUP BY department
+),
+total_count AS (
+  SELECT COUNT(*) AS total
+  FROM employee
+)
+SELECT
+  d.department,
+  d.dept_size,
+    -- calculate percentage with NULLIF
+  (d.dept_size * 100.0) / NULLIF(t.total, 0) AS pct_of_company
+FROM dept_counts d
+CROSS JOIN total_count t
+ORDER BY pct_of_company DESC;
 
 -- ============================================================================
 -- 2.025 — Multiple CTEs (Chained CTE Pipeline)
