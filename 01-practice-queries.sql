@@ -51,7 +51,8 @@ SQL Toolbox - Examples of applied solutions
 --   * Rates and percentages always need NULLIF(denominator, 0). 
 --   * SELECT numerator / NULLIF(denominator, 0) AS ratio;.
 
--- Exercise: Inspections by Risk Category 
+-- Exercise: Inspections by Risk Category, Pivot and keep only inspection with highest cat.
+
 WITH highest_status AS (
     SELECT
         inspection_id,
