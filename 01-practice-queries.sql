@@ -18,6 +18,7 @@ SQL Toolbox - Examples of applied solutions
    STRATASCRATCH INDEX (recent practice first)
    ----------------------------------------------------------------------------
    Completed Lessons:
+   - 2.032 : Window Functions introduction
    - 2.026 : Comon CTE patterns (ratios, categories by type)
    - 2.025 : Multiple CTEs (Chained CTE Pipeline), period over period change
    - 2.024 : Common Table Expressions (Single CTE)
@@ -42,6 +43,22 @@ SQL Toolbox - Examples of applied solutions
 
 ============================================================================ */
 
+-- ============================================================================
+-- 2.032 — Window Functions introduction
+-- ============================================================================
+-- Core Concept: grouping on row level wo collapsing rows,
+-- Gotchas:
+--   * OVER() is what makes something a window function 
+--   * PARTITION BY creates groups within the window (like GROUP BY, but keeps all rows);.
+
+-- Exercise: each employee with their department average salary.
+
+SELECT
+    first_name,
+    department_id,
+    salary,
+    AVG(salary) OVER(PARTITION BY department_id) AS salary_avg 
+FROM ms_employee_salary;
 
 -- ============================================================================
 -- 2.026 — Common CTE patterns (ratios, categories by type)
