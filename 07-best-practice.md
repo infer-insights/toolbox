@@ -19,7 +19,7 @@ Learning progress, best practices and code examples:
   - #direct link to the training:
   - https://www.udemy.com/course/bpmn-business-process-modelling-for-business-analysts/
 
-4. Training: BPMN 2.0 Business Process Modelling learning path, progress: ( 1 in progress of 16)
+4. Training: BPMN 2.0 Business Process Modelling learning path, progress: ( 2 in progress of 16)
   - #direct link to the training:
   - https://academy.camunda.com/path/bpmn-lp
 
