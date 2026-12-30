@@ -15,11 +15,11 @@ Learning progress, best practices and code examples:
   - #direct link to the training:
   - https://www.scrum.org/pathway/product-owner-learning-path/  
 
-3. Training: BPMN 2.0 Business Process Modelling for Business Analysts, progress: ( 1 of 21 completed)
+3. Training: BPMN 2.0 Business Process Modelling for Business Analysts, progress: ( 4 of 69 completed)
   - #direct link to the training:
   - https://www.udemy.com/course/bpmn-business-process-modelling-for-business-analysts/
 
-4. Training: BPMN 2.0 Business Process Modelling learning path, progress: ( 2 in progress of 16)
+4. Training: BPMN 2.0 Business Process Modelling learning path, progress: ( 3 in progress of 16)
   - #direct link to the training:
   - https://academy.camunda.com/path/bpmn-lp
 
